@@ -18,13 +18,14 @@ type PageData struct {
 */
 func main() {
     http.HandleFunc("/", handlerHome)
+    http.HandleFunc("/play", handlerForm)
 	http.Handle("/static/", http.StripPrefix("/static/", http.FileServer(http.Dir("static")))) // get local directory "static"
 	http.Handle("/img/", http.StripPrefix("/img/", http.FileServer(http.Dir("img")))) // get local directory "img"
 	http.ListenAndServe(":8080", nil) // start server on port 8080
 }
 
 /*
-* Generate home page.
+* Generates home page.
 */
 func handlerHome(w http.ResponseWriter, r *http.Request) {
     tmpl := template.Must(template.ParseFiles("power.html")) // template init from power.html
@@ -34,6 +35,13 @@ func handlerHome(w http.ResponseWriter, r *http.Request) {
         Caption: "Game grid",
     }
     tmpl.Execute(w, data) // generate page
+}
+
+/*
+* Generates form.
+*/
+func handlerForm(w http.ResponseWriter, r *http.Request) {
+
 }
 
 /*
