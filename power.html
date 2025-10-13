@@ -176,14 +176,16 @@
     </table>-->
     <button id="reset" type="submit">Reset the grid</button>
     
-    <table>
-        {{range .Grid}}
-        <tr>
+    <form action="/play" method="post">
+        <table>
             {{range .Grid}}
-                <td>{{.RowContent}}</td>
+            <tr>
+                {{range .Grid}}
+                    <td>{{.RowContent}}</td>
+                {{end}}
+            </tr>
             {{end}}
-        </tr>
-        {{end}}
-    </table>
+        </table>
+    </form>
 </body>
 </html>
