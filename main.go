@@ -11,6 +11,12 @@ type PageData struct {
     PageTitle string
     Header  string
     Caption string
+    Grid    []GridData
+}
+
+// Data of the game grid.
+type GridData struct {
+    RowContent string
 }
 
 /*
@@ -29,12 +35,21 @@ func main() {
 */
 func handlerHome(w http.ResponseWriter, r *http.Request) {
     tmpl := template.Must(template.ParseFiles("power.html")) // template init from power.html
-    data := PageData{
+    grid := []GridData{
+        {"&nbsp;"},
+        {"&nbsp;"},
+        {"&nbsp;"},
+        {"&nbsp;"},
+        {"&nbsp;"},
+        {"&nbsp;"},
+    }
+    page := PageData{
         PageTitle: "Power4",
         Header: "Welcome to Power 4",
         Caption: "Game grid",
+        Grid: grid,
     }
-    tmpl.Execute(w, data) // generate page
+    tmpl.Execute(w, page) // generate page
 }
 
 /*
