@@ -6,11 +6,29 @@ import (
 	"html/template"
 )
 
+// Data of the website.
+type PageData struct {
+    PageTitle string
+    Header  string
+    Caption string
+}
+
 /*
 * Launches the game.
 */
 func main() {
-
+    tmpl := template.Must(template.ParseFiles("power.html")) // template init from power.html
+    http.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) { // home page
+        data := PageData{
+            PageTitle: "Power4",
+            Header: "Welcome to Power 4",
+            Caption: "Game grid",
+        }
+        tmpl.Execute(w, data) // generate page
+    })
+	http.Handle("/static/", http.StripPrefix("/static/", http.FileServer(http.Dir("static")))) // get local directory "static"
+	http.Handle("/img/", http.StripPrefix("/img/", http.FileServer(http.Dir("img")))) // get local directory "img"
+	http.ListenAndServe(":8080", nil) // start server on port 8080
 }
 
 /*
@@ -54,35 +72,3 @@ func checkWin() {
 func checkDraw() {
 
 }
-
-
-// Exemple :
-/*type Todo struct {
-    Title string
-    Done  bool
-}
-
-
-type TodoPageData struct {
-    PageTitle string
-    Todos     []Todo
-}
-
-
-func main() {
-    tmpl := template.Must(template.ParseFiles("power.html"))
-    http.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
-        data := TodoPageData{
-            PageTitle: "My TODO list",
-            Todos: []Todo{
-                {Title: "Task 1", Done: false},
-                {Title: "Task 2", Done: true},
-                {Title: "Task 3", Done: true},
-            },
-        }
-        tmpl.Execute(w, data)
-    })
-	http.Handle("/static/", http.StripPrefix("/static/", http.FileServer(http.Dir("static"))))
-	http.Handle("/img/", http.StripPrefix("/img/", http.FileServer(http.Dir("img"))))
-	http.ListenAndServe(":8080", nil)
-}*/
