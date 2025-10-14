@@ -67,7 +67,7 @@ func handlerForm(w http.ResponseWriter, r *http.Request) {
 }
 
 /*
-*
+* Resets the grid.
 */
 func handlerReset(w http.ResponseWriter, r *http.Request) {
 
@@ -78,13 +78,6 @@ func handlerReset(w http.ResponseWriter, r *http.Request) {
 */
 func insertToken(coordinates int) {
 
-}
-
-/*
-* Resets the grid.
-*/
-func resetGrid() {
-    handlerReset()
 }
 
 /*
