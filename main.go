@@ -11,6 +11,7 @@ type PageData struct {
     PageTitle string
     Header  string
     Caption string
+    Grid    GridData
 }
 
 // Data of the game grid.
@@ -51,10 +52,21 @@ func main() {
 */
 func handlerHome(w http.ResponseWriter, r *http.Request) {
     tmpl := template.Must(template.ParseFiles("power.html")) // template init from power.html
+    grid := GridData{
+        Grid: []GridRow{
+            {Row: []GridColumn{{"&nbsp;"}, {"&nbsp;"}, {"&nbsp;"}, {"&nbsp;"}, {"&nbsp;"}, {"&nbsp;"}, {"&nbsp;"}}},
+            {Row: []GridColumn{{"&nbsp;"}, {"&nbsp;"}, {"&nbsp;"}, {"&nbsp;"}, {"&nbsp;"}, {"&nbsp;"}, {"&nbsp;"}}},
+            {Row: []GridColumn{{"&nbsp;"}, {"&nbsp;"}, {"&nbsp;"}, {"&nbsp;"}, {"&nbsp;"}, {"&nbsp;"}, {"&nbsp;"}}},
+            {Row: []GridColumn{{"&nbsp;"}, {"&nbsp;"}, {"&nbsp;"}, {"&nbsp;"}, {"&nbsp;"}, {"&nbsp;"}, {"&nbsp;"}}},
+            {Row: []GridColumn{{"&nbsp;"}, {"&nbsp;"}, {"&nbsp;"}, {"&nbsp;"}, {"&nbsp;"}, {"&nbsp;"}, {"&nbsp;"}}},
+            {Row: []GridColumn{{"&nbsp;"}, {"&nbsp;"}, {"&nbsp;"}, {"&nbsp;"}, {"&nbsp;"}, {"&nbsp;"}, {"&nbsp;"}}},
+        },
+    }
     page := PageData{
         PageTitle: "Power4",
         Header: "Welcome to Power 4",
         Caption: "Game grid",
+        Grid: grid,
     }
     tmpl.Execute(w, page) // generate page
 }
@@ -74,7 +86,13 @@ func handlerForm(w http.ResponseWriter, r *http.Request) {
             {Row: []GridColumn{{"&nbsp;"}, {"&nbsp;"}, {"&nbsp;"}, {"&nbsp;"}, {"&nbsp;"}, {"&nbsp;"}, {"&nbsp;"}}},
         },
     }
-    tmpl.Execute(w, grid)
+    page := PageData{
+        PageTitle: "Power4",
+        Header: "Welcome to Power 4",
+        Caption: "Game grid",
+        Grid: grid,
+    }
+    tmpl.Execute(w, page)
 }
 
 /*

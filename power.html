@@ -176,11 +176,11 @@
     </table>-->
     <form action="/play" method="post">
         <table>
-            {{range .Grid}}
+            {{range .Grid.Grid}}
             <tr>
-                {{range .Grid}}
+                {{range .Row}}
                     <td>
-                        <button type="submit" class="cell">{{.RowContent}}</button>
+                        <button type="submit" class="cell">{{.ColumnContent}}</button>
                     </td>
                 {{end}}
             </tr>
