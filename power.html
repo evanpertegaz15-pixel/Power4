@@ -174,9 +174,6 @@
             </td>
         </tr>
     </table>-->
-    <form action="/reset" method="get">
-        <button id="reset" type="submit">Reset the grid</button>
-    </form>
     <form action="/play" method="post">
         <table>
             {{range .Grid}}
@@ -189,6 +186,7 @@
             </tr>
             {{end}}
         </table>
+        <button id="reset" type="reset">Reset the grid</button>
     </form>
 </body>
 </html>
