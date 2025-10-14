@@ -41,7 +41,6 @@ type PlayerData struct {
 func main() {
     http.HandleFunc("/", handlerHome)
     http.HandleFunc("/play", handlerForm)
-//    http.HandleFunc("/reset", handlerReset)
 	http.Handle("/static/", http.StripPrefix("/static/", http.FileServer(http.Dir("static")))) // get local directory "static"
 	http.Handle("/img/", http.StripPrefix("/img/", http.FileServer(http.Dir("img")))) // get local directory "img"
 	http.ListenAndServe(":8080", nil) // start server on port 8080
@@ -94,13 +93,6 @@ func handlerForm(w http.ResponseWriter, r *http.Request) {
     }
     tmpl.Execute(w, page)
 }
-
-/*
-* Resets the grid.
-
-func handlerReset(w http.ResponseWriter, r *http.Request) {
-
-}*/
 
 /*
 * Inserts a token at given coordinates.
