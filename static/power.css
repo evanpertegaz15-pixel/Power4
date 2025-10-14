@@ -16,7 +16,7 @@
     font-family:'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
 }
 
-#grid tr{
+.row {
     border: 1px solid black;
 }
 
@@ -24,7 +24,7 @@
     border: 2px solid black;
 }
 
-#grid tr td{
+.column {
     border: 1px solid black;
 }
 

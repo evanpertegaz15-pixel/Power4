@@ -26,7 +26,7 @@ type GridRow struct {
 
 // Data of a game row's column.
 type GridColumn struct {
-    ColumnContent   string
+    ColumnContent   template.HTML
 }
 
 // Data of a player.
@@ -54,12 +54,12 @@ func handlerHome(w http.ResponseWriter, r *http.Request) {
     tmpl := template.Must(template.ParseFiles("power.html")) // template init from power.html
     grid := GridData{
         Grid: []GridRow{
-            {Row: []GridColumn{{"&nbsp;"}, {"&nbsp;"}, {"&nbsp;"}, {"&nbsp;"}, {"&nbsp;"}, {"&nbsp;"}, {"&nbsp;"}}},
-            {Row: []GridColumn{{"&nbsp;"}, {"&nbsp;"}, {"&nbsp;"}, {"&nbsp;"}, {"&nbsp;"}, {"&nbsp;"}, {"&nbsp;"}}},
-            {Row: []GridColumn{{"&nbsp;"}, {"&nbsp;"}, {"&nbsp;"}, {"&nbsp;"}, {"&nbsp;"}, {"&nbsp;"}, {"&nbsp;"}}},
-            {Row: []GridColumn{{"&nbsp;"}, {"&nbsp;"}, {"&nbsp;"}, {"&nbsp;"}, {"&nbsp;"}, {"&nbsp;"}, {"&nbsp;"}}},
-            {Row: []GridColumn{{"&nbsp;"}, {"&nbsp;"}, {"&nbsp;"}, {"&nbsp;"}, {"&nbsp;"}, {"&nbsp;"}, {"&nbsp;"}}},
-            {Row: []GridColumn{{"&nbsp;"}, {"&nbsp;"}, {"&nbsp;"}, {"&nbsp;"}, {"&nbsp;"}, {"&nbsp;"}, {"&nbsp;"}}},
+            {Row: []GridColumn{{template.HTML("&nbsp;")}, {template.HTML("&nbsp;")}, {template.HTML("&nbsp;")}, {template.HTML("&nbsp;")}, {template.HTML("&nbsp;")}, {template.HTML("&nbsp;")}, {template.HTML("&nbsp;")}}},
+            {Row: []GridColumn{{template.HTML("&nbsp;")}, {template.HTML("&nbsp;")}, {template.HTML("&nbsp;")}, {template.HTML("&nbsp;")}, {template.HTML("&nbsp;")}, {template.HTML("&nbsp;")}, {template.HTML("&nbsp;")}}},
+            {Row: []GridColumn{{template.HTML("&nbsp;")}, {template.HTML("&nbsp;")}, {template.HTML("&nbsp;")}, {template.HTML("&nbsp;")}, {template.HTML("&nbsp;")}, {template.HTML("&nbsp;")}, {template.HTML("&nbsp;")}}},
+            {Row: []GridColumn{{template.HTML("&nbsp;")}, {template.HTML("&nbsp;")}, {template.HTML("&nbsp;")}, {template.HTML("&nbsp;")}, {template.HTML("&nbsp;")}, {template.HTML("&nbsp;")}, {template.HTML("&nbsp;")}}},
+            {Row: []GridColumn{{template.HTML("&nbsp;")}, {template.HTML("&nbsp;")}, {template.HTML("&nbsp;")}, {template.HTML("&nbsp;")}, {template.HTML("&nbsp;")}, {template.HTML("&nbsp;")}, {template.HTML("&nbsp;")}}},
+            {Row: []GridColumn{{template.HTML("&nbsp;")}, {template.HTML("&nbsp;")}, {template.HTML("&nbsp;")}, {template.HTML("&nbsp;")}, {template.HTML("&nbsp;")}, {template.HTML("&nbsp;")}, {template.HTML("&nbsp;")}}},
         },
     }
     page := PageData{

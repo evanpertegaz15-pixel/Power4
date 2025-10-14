@@ -177,10 +177,10 @@
     <form action="/play" method="post">
         <table>
             {{range .Grid.Grid}}
-            <tr>
+            <tr class="row">
                 {{range .Row}}
-                    <td>
-                        <button type="submit" class="cell">{{.ColumnContent}}</button>
+                    <td class="column">
+                        <button type="submit" class="cell" style="background-color: #55f5f5;">{{.ColumnContent}}</button>
                     </td>
                 {{end}}
             </tr>
