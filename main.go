@@ -19,6 +19,12 @@ type GridData struct {
     RowContent string
 }
 
+// Data of a player.
+type PlayerData struct {
+    PlayerNb    int
+    IsTurn  bool
+}
+
 /*
 * Launches the game.
 */
@@ -37,12 +43,12 @@ func main() {
 func handlerHome(w http.ResponseWriter, r *http.Request) {
     tmpl := template.Must(template.ParseFiles("power.html")) // template init from power.html
     grid := []GridData{
-        {"&nbsp;"},
-        {"&nbsp;"},
-        {"&nbsp;"},
-        {"&nbsp;"},
-        {"&nbsp;"},
-        {"&nbsp;"},
+        {"&nbsp;a"},
+        {"&nbsp;a"},
+        {"&nbsp;a"},
+        {"&nbsp;a"},
+        {"&nbsp;a"},
+        {"&nbsp;a"},
     }
     page := PageData{
         PageTitle: "Power4",
