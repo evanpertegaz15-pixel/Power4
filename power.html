@@ -182,7 +182,9 @@
             {{range .Grid}}
             <tr>
                 {{range .Grid}}
-                    <td>{{.RowContent}}</td>
+                    <td>
+                        <button type="submit" class="cell">{{.RowContent}}</button>
+                    </td>
                 {{end}}
             </tr>
             {{end}}
