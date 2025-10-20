@@ -52,16 +52,7 @@ func main() {
 */
 func handlerHome(w http.ResponseWriter, r *http.Request) {
     tmpl := template.Must(template.ParseFiles("power.html")) // template init from power.html
-    grid := GridData{
-        Grid: []GridRow{
-            {Row: []GridColumn{{template.HTML("&nbsp;")}, {template.HTML("&nbsp;")}, {template.HTML("&nbsp;")}, {template.HTML("&nbsp;")}, {template.HTML("&nbsp;")}, {template.HTML("&nbsp;")}, {template.HTML("&nbsp;")}}},
-            {Row: []GridColumn{{template.HTML("&nbsp;")}, {template.HTML("&nbsp;")}, {template.HTML("&nbsp;")}, {template.HTML("&nbsp;")}, {template.HTML("&nbsp;")}, {template.HTML("&nbsp;")}, {template.HTML("&nbsp;")}}},
-            {Row: []GridColumn{{template.HTML("&nbsp;")}, {template.HTML("&nbsp;")}, {template.HTML("&nbsp;")}, {template.HTML("&nbsp;")}, {template.HTML("&nbsp;")}, {template.HTML("&nbsp;")}, {template.HTML("&nbsp;")}}},
-            {Row: []GridColumn{{template.HTML("&nbsp;")}, {template.HTML("&nbsp;")}, {template.HTML("&nbsp;")}, {template.HTML("&nbsp;")}, {template.HTML("&nbsp;")}, {template.HTML("&nbsp;")}, {template.HTML("&nbsp;")}}},
-            {Row: []GridColumn{{template.HTML("&nbsp;")}, {template.HTML("&nbsp;")}, {template.HTML("&nbsp;")}, {template.HTML("&nbsp;")}, {template.HTML("&nbsp;")}, {template.HTML("&nbsp;")}, {template.HTML("&nbsp;")}}},
-            {Row: []GridColumn{{template.HTML("&nbsp;")}, {template.HTML("&nbsp;")}, {template.HTML("&nbsp;")}, {template.HTML("&nbsp;")}, {template.HTML("&nbsp;")}, {template.HTML("&nbsp;")}, {template.HTML("&nbsp;")}}},
-        },
-    }
+    grid := makeGrid()
     page := PageData{
         PageTitle: "Power4",
         Header: "Welcome to Power 4",
@@ -77,6 +68,26 @@ func handlerHome(w http.ResponseWriter, r *http.Request) {
 */
 func handlerForm(w http.ResponseWriter, r *http.Request) {
     tmpl := template.Must(template.ParseFiles("power.html"))
+    grid := makeGrid()
+    if r.Method == http.MethodPost {
+        reset := r.FormValue("reset") //search for the element with name "reset"
+        if reset == "true" { //if value of reset is true, if it's clicked
+            grid = makeGrid()
+        }
+    }
+    page := PageData{
+        PageTitle: "Power4",
+        Header: "Welcome to Power 4",
+        Caption: "Game grid",
+        Grid: grid,
+    }
+    tmpl.Execute(w, page)
+}
+
+/*
+* Creates an empty grid.
+*/
+func makeGrid() GridData {
     grid := GridData{
         Grid: []GridRow{
             {Row: []GridColumn{{"&nbsp;"}, {"&nbsp;"}, {"&nbsp;"}, {"&nbsp;"}, {"&nbsp;"}, {"&nbsp;"}, {"&nbsp;"}}},
@@ -87,13 +98,7 @@ func handlerForm(w http.ResponseWriter, r *http.Request) {
             {Row: []GridColumn{{"&nbsp;"}, {"&nbsp;"}, {"&nbsp;"}, {"&nbsp;"}, {"&nbsp;"}, {"&nbsp;"}, {"&nbsp;"}}},
         },
     }
-    page := PageData{
-        PageTitle: "Power4",
-        Header: "Welcome to Power 4",
-        Caption: "Game grid",
-        Grid: grid,
-    }
-    tmpl.Execute(w, page)
+    return grid
 }
 
 /*
