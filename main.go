@@ -10,6 +10,7 @@ import (
 type PageData struct {
     PageTitle string
     Header  string
+    PlayerTurn  int
     Caption string
     Grid    GridData
 }
@@ -64,6 +65,7 @@ func handlerHome(w http.ResponseWriter, r *http.Request) {
     page := PageData{
         PageTitle: "Power4",
         Header: "Welcome to Power 4",
+        PlayerTurn: 1,
         Caption: "Game grid",
         Grid: grid,
     }
