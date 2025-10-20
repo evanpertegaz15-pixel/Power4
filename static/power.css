@@ -3,19 +3,6 @@
     font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
 }
 
-#grid{
-    border: solid;
-    border-collapse: collapse;
-    margin-left: 40%;
-    width: 400px;
-    height: 400px;
-}
-
-#grid caption{
-    font-size: x-large;
-    font-family:'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
-}
-
 #playerturn{
     margin-left: 40%;
     font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
@@ -25,23 +12,19 @@
     margin-left: 40%;
 }
 
-.row {
-    border: 1px solid black;
-}
-
-#entete th{
-    border: 2px solid black;
-}
-
-.column {
-    border: 1px solid black;
-}
-
-.entryPoint{
+/*.entryPoint{
     background: none;
     border: none;
     width: 100%;
     height: 100%;
+}*/
+
+.row {
+    border: 1px solid black;
+}
+
+.column {
+    border: 1px solid black;
 }
 
 .cell{
