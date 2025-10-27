@@ -5,12 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{.PageTitle}}</title>
     <link rel="icon" href="img/power4.ico" type="image/x-icon">
-    <link rel="stylesheet" href="static/power.css">
+    <link rel="stylesheet" href="/static/power.css">
 </head>
 <body>
     <h1 id="welcome">{{.Header}}</h1>
-    <h3 id="playerturn">It is player {{.PlayerTurn}}'s turn</h3>
+    <h3 id="turnTitle">It is player {{.PlayerTurn}}'s turn</h3>
     <form action="/play" id="play" method="post">
+        <input type="hidden" name="playerTurn" value="{{.PlayerTurn}}">
         <table>
             {{range .Grid.Grid}}
             <tr class="row">

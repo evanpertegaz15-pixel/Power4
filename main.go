@@ -4,6 +4,7 @@ import (
 	"net/http"
 	//"ioutil"
 	"html/template"
+    "strconv"
 )
 
 // Data of the website.
@@ -68,6 +69,15 @@ func handlerHome(w http.ResponseWriter, r *http.Request) {
 */
 func handlerForm(w http.ResponseWriter, r *http.Request) {
     tmpl := template.Must(template.ParseFiles("power.html"))
+    playerTurnForm := r.FormValue("playerTurn") // gets the value in the form named "playerTurn", returns a string
+    playerTurn, err := strconv.Atoi(playerTurnForm) // converts the string to an int
+    if (err != nil) || ((playerTurn != 1) && (playerTurn != 2)) { // sets a default value
+        playerTurn = 1
+    }
+    nextPlayer := 2
+    if playerTurn == 2 {
+        nextPlayer = 1
+    }
     grid := makeGrid()
     if r.Method == http.MethodPost {
         reset := r.FormValue("reset") //search for the element with name "reset"
@@ -78,6 +88,7 @@ func handlerForm(w http.ResponseWriter, r *http.Request) {
     page := PageData{
         PageTitle: "Power4",
         Header: "Welcome to Power 4",
+        PlayerTurn: nextPlayer,
         Caption: "Game grid",
         Grid: grid,
     }
