@@ -5,6 +5,7 @@ import (
 	//"ioutil"
 	"html/template"
     "strconv"
+    "strings"
 )
 
 // Data of the website.
@@ -113,10 +114,39 @@ func makeGrid() GridData {
 }
 
 /*
+* Returns the token of a player.
+*/
+func getTokenPlayer(player int) template.HTML {
+    if player == 1 {
+        return template.HTML("🔴")
+    }
+    return template.HTML("🟡")
+}
+
+/*
 * Inserts a token at given coordinates.
 */
-func insertToken(coordinates int) {
+func insertToken(grid *GridData, colIndex int, token template.HTML) int {
+    rows := len(grid.Grid)
+    cols := len(grid.Grid[0].Row)
+    if (colIndex < 0) || (colIndex >= cols) {
+        return -1
+    }
+    for row := rows - 1; row >= 0; row-- {
+        if isEmpty(grid.Grid[row].Row[colIndex]) {
+            grid.Grid[row].Row[colIndex].ColumnContent = token // inserts the token on the empty space
+            return row
+        }
+    }
+    return -1
+}
 
+/*
+* Checks wheter a cell of a column is empty or not.
+*/
+func isEmpty(cell GridColumn) bool {
+    content := strings.TrimSpace(string(cell.ColumnContent)) // removes spaces
+    return content == ""
 }
 
 /*
