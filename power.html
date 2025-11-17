@@ -13,11 +13,11 @@
     <form action="/play" id="play" method="post">
         <input type="hidden" name="playerTurn" value="{{.PlayerTurn}}">
         <table>
-            {{range .Grid.Grid}}
+            {{range $rowIndex, $row := .Grid.Grid}}
             <tr class="row">
-                {{range .Row}}
+                {{range $colIndex, $col := $row.Row}}
                     <td class="column">
-                        <button type="submit" class="cell" style="background-color: #55f5f5;">{{.ColumnContent}}</button>
+                        <button type="submit" class="cell" name="col" value="{{$colIndex}}">{{$col.ColumnContent}}</button>
                     </td>
                 {{end}}
             </tr>

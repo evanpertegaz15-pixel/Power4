@@ -6,6 +6,22 @@ import (
 	"html/template"
     "strconv"
     "strings"
+    "sync"
+    "log"
+)
+
+var (
+    stateMu sync.Mutex
+    state = &PageData{
+        PageTitle: "Power4",
+        Header: "Welcome to Power 4",
+        PlayerTurn: 1,
+        Caption: "Game grid",
+        Grid: makeGrid(),
+        LastMoveRow: -1,
+        LastMoveCol: -1,
+        LastMovePlayer: 0,
+    }
 )
 
 // Data of the website.
@@ -15,6 +31,9 @@ type PageData struct {
     PlayerTurn  int
     Caption string
     Grid    GridData
+    LastMoveRow int
+    LastMoveCol int
+    LastMovePlayer  int
 }
 
 // Data of the game grid.
@@ -54,14 +73,9 @@ func main() {
 */
 func handlerHome(w http.ResponseWriter, r *http.Request) {
     tmpl := template.Must(template.ParseFiles("power.html")) // template init from power.html
-    grid := makeGrid()
-    page := PageData{
-        PageTitle: "Power4",
-        Header: "Welcome to Power 4",
-        PlayerTurn: 1,
-        Caption: "Game grid",
-        Grid: grid,
-    }
+    stateMu.Lock()
+    page := *state
+    stateMu.Unlock()
     tmpl.Execute(w, page) // generate page
 }
 
@@ -69,30 +83,53 @@ func handlerHome(w http.ResponseWriter, r *http.Request) {
 * Generates form.
 */
 func handlerForm(w http.ResponseWriter, r *http.Request) {
+    log.Printf("handlerForm called: %s %s reset=%q col=%q", r.Method, r.URL.Path, r.FormValue("reset"), r.FormValue("col"))
     tmpl := template.Must(template.ParseFiles("power.html"))
     playerTurnForm := r.FormValue("playerTurn") // gets the value in the form named "playerTurn", returns a string
     playerTurn, err := strconv.Atoi(playerTurnForm) // converts the string to an int
     if (err != nil) || ((playerTurn != 1) && (playerTurn != 2)) { // sets a default value
         playerTurn = 1
     }
-    nextPlayer := 2
-    if playerTurn == 2 {
-        nextPlayer = 1
-    }
-    grid := makeGrid()
     if r.Method == http.MethodPost {
         reset := r.FormValue("reset") //search for the element with name "reset"
         if reset == "true" { //if value of reset is true, if it's clicked
-            grid = makeGrid()
+            stateMu.Lock()
+            state.Grid = makeGrid()
+            state.PlayerTurn = 1
+            state.LastMoveRow = -1
+            state.LastMoveCol = -1
+            state.LastMovePlayer = 0
+            stateMu.Unlock()
+            http.Redirect(w, r, r.URL.Path, http.StatusSeeOther) // returns a new GET request
+            return 
         }
+        colContent := r.FormValue("col")
+        if colContent != "" {
+            colIndex, err := strconv.Atoi(colContent)
+            if err == nil {
+                stateMu.Lock()
+                player := state.PlayerTurn
+                token := getTokenPlayer(player)
+                row := insertToken(&state.Grid, colIndex, token)
+                if row != -1 {
+                    state.LastMoveRow = row
+                    state.LastMoveCol = colIndex
+                    state.LastMovePlayer = player
+                    if player == 1 {
+                        state.PlayerTurn = 2
+                    } else {
+                        state.PlayerTurn = 1
+                    }
+                }
+                stateMu.Unlock()
+            }
+        }
+        http.Redirect(w, r, r.URL.Path, http.StatusSeeOther) // returns a new GET request
+        return 
     }
-    page := PageData{
-        PageTitle: "Power4",
-        Header: "Welcome to Power 4",
-        PlayerTurn: nextPlayer,
-        Caption: "Game grid",
-        Grid: grid,
-    }
+    stateMu.Lock()
+    page := *state
+    stateMu.Unlock()
     tmpl.Execute(w, page)
 }
 
@@ -100,14 +137,15 @@ func handlerForm(w http.ResponseWriter, r *http.Request) {
 * Creates an empty grid.
 */
 func makeGrid() GridData {
+    empty := template.HTML("")
     grid := GridData{
         Grid: []GridRow{
-            {Row: []GridColumn{{"&nbsp;"}, {"&nbsp;"}, {"&nbsp;"}, {"&nbsp;"}, {"&nbsp;"}, {"&nbsp;"}, {"&nbsp;"}}},
-            {Row: []GridColumn{{"&nbsp;"}, {"&nbsp;"}, {"&nbsp;"}, {"&nbsp;"}, {"&nbsp;"}, {"&nbsp;"}, {"&nbsp;"}}},
-            {Row: []GridColumn{{"&nbsp;"}, {"&nbsp;"}, {"&nbsp;"}, {"&nbsp;"}, {"&nbsp;"}, {"&nbsp;"}, {"&nbsp;"}}},
-            {Row: []GridColumn{{"&nbsp;"}, {"&nbsp;"}, {"&nbsp;"}, {"&nbsp;"}, {"&nbsp;"}, {"&nbsp;"}, {"&nbsp;"}}},
-            {Row: []GridColumn{{"&nbsp;"}, {"&nbsp;"}, {"&nbsp;"}, {"&nbsp;"}, {"&nbsp;"}, {"&nbsp;"}, {"&nbsp;"}}},
-            {Row: []GridColumn{{"&nbsp;"}, {"&nbsp;"}, {"&nbsp;"}, {"&nbsp;"}, {"&nbsp;"}, {"&nbsp;"}, {"&nbsp;"}}},
+            {Row: []GridColumn{{empty}, {empty}, {empty}, {empty}, {empty}, {empty}, {empty}}},
+            {Row: []GridColumn{{empty}, {empty}, {empty}, {empty}, {empty}, {empty}, {empty}}},
+            {Row: []GridColumn{{empty}, {empty}, {empty}, {empty}, {empty}, {empty}, {empty}}},
+            {Row: []GridColumn{{empty}, {empty}, {empty}, {empty}, {empty}, {empty}, {empty}}},
+            {Row: []GridColumn{{empty}, {empty}, {empty}, {empty}, {empty}, {empty}, {empty}}},
+            {Row: []GridColumn{{empty}, {empty}, {empty}, {empty}, {empty}, {empty}, {empty}}},
         },
     }
     return grid
