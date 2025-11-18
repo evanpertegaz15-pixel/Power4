@@ -7,14 +7,13 @@ import (
     "strconv"
     "strings"
     "sync"
-    "log"
 )
 
 var (
     stateMu sync.Mutex
     state = &PageData{
         PageTitle: "Power4",
-        Header: "Welcome to Power 4",
+        Header: "Welcome to Medieval Power 4",
         PlayerTurn: 1,
         Caption: "Game grid",
         Grid: makeGrid(),
@@ -83,7 +82,6 @@ func handlerHome(w http.ResponseWriter, r *http.Request) {
 * Generates form.
 */
 func handlerForm(w http.ResponseWriter, r *http.Request) {
-    log.Printf("handlerForm called: %s %s reset=%q col=%q", r.Method, r.URL.Path, r.FormValue("reset"), r.FormValue("col"))
     tmpl := template.Must(template.ParseFiles("power.html"))
     playerTurnForm := r.FormValue("playerTurn") // gets the value in the form named "playerTurn", returns a string
     playerTurn, err := strconv.Atoi(playerTurnForm) // converts the string to an int
@@ -156,9 +154,9 @@ func makeGrid() GridData {
 */
 func getTokenPlayer(player int) template.HTML {
     if player == 1 {
-        return template.HTML("🔴")
+        return template.HTML("⚔️")
     }
-    return template.HTML("🟡")
+    return template.HTML("🛡️")
 }
 
 /*
