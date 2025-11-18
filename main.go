@@ -113,11 +113,7 @@ func handlerForm(w http.ResponseWriter, r *http.Request) {
                     state.LastMoveRow = row
                     state.LastMoveCol = colIndex
                     state.LastMovePlayer = player
-                    if player == 1 {
-                        state.PlayerTurn = 2
-                    } else {
-                        state.PlayerTurn = 1
-                    }
+                    checkPlayerTurn(&state)
                 }
                 stateMu.Unlock()
             }
@@ -188,8 +184,12 @@ func isEmpty(cell GridColumn) bool {
 /*
 * Checks whose player should play.
 */
-func playerTurn() {
-
+func checkPlayerTurn(state *PageData) {
+    if state.PlayerTurn == 1 {
+        state.PlayerTurn = 2
+    } else {
+        state.PlayerTurn = 1
+    }
 }
 
 /*
