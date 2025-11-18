@@ -20,6 +20,8 @@ var (
         LastMoveRow: -1,
         LastMoveCol: -1,
         LastMovePlayer: 0,
+        Winner: 0,
+        Draw: false,
     }
 )
 
@@ -113,7 +115,13 @@ func handlerForm(w http.ResponseWriter, r *http.Request) {
                     state.LastMoveRow = row
                     state.LastMoveCol = colIndex
                     state.LastMovePlayer = player
-                    checkPlayerTurn(&state)
+                    if checkWin(state) {
+                        state.Winner = player
+                    } else if checkDraw(state) {
+                        state.Draw = true
+                    } else {
+                        checkPlayerTurn(state)
+                    }
                 }
                 stateMu.Unlock()
             }
@@ -193,22 +201,97 @@ func checkPlayerTurn(state *PageData) {
 }
 
 /*
-* Reloads the page.
-*/
-func reloadPage() {
-
-}
-
-/*
 * Checks if there is a winner.
 */
-func checkWin() {
-
+func checkWin(state *PageData) bool {
+    win := false
+    rows := len(state.Grid.Grid)
+    cols := len(state.Grid.Grid[0].Row)
+    lastMoveRow := state.LastMoveRow
+    lastMoveCol := state.LastMoveCol
+    lastMovePlayer := state.LastMovePlayer
+    tokenPlayer1 := "⚔️"
+    tokenPlayer2 := "🛡️"
+    directions := [][2]int{
+        {0, 1}, // right column
+        {1, 0}, // lower row
+        {1, 1}, // lower right row-column
+        {1, -1}, // lower left row-column
+    }
+    for _, direction := range directions {
+        if win {
+            break
+        }
+        directionRow := direction[0]
+        directionCol := direction[1]
+        count := 1 // number of aligned tokens
+        rowIndex := lastMoveRow + directionRow
+        colIndex := lastMoveCol + directionCol
+        for {
+            if rowIndex < 0 || rowIndex >= rows || colIndex < 0 || colIndex >= cols {
+                break
+            }
+            cellContent := string(state.Grid.Grid[rowIndex].Row[colIndex].ColumnContent)
+            if lastMovePlayer == 1 {
+                if !strings.Contains(cellContent, tokenPlayer1) { // if there is no token of player 1
+                    break
+                }
+            } else {
+                if !strings.Contains(cellContent, tokenPlayer2) {
+                    break
+                }
+            }
+            count++ // if there is a token, raise the count
+            rowIndex += directionRow
+            colIndex += directionCol // going to the next token
+        }
+        rowIndex = lastMoveRow - directionRow
+        colIndex = lastMoveCol - directionCol
+        for {
+            if rowIndex < 0 || rowIndex >= rows || colIndex < 0 || colIndex >= cols {
+                break
+            }
+            cellContent := string(state.Grid.Grid[rowIndex].Row[colIndex].ColumnContent)
+            if lastMovePlayer == 1 {
+                if !strings.Contains(cellContent, tokenPlayer1) { // if there is no token of player 1
+                    break
+                }
+            } else {
+                if !strings.Contains(cellContent, tokenPlayer2) {
+                    break
+                }
+            }
+            count++
+            rowIndex -= directionRow
+            colIndex -= directionCol
+        }
+        if count >= 4 {
+            win = true
+            break
+        }
+    }
+    return win
 }
 
 /*
 * Checks if there is a draw.
 */
-func checkDraw() {
-
+func checkDraw(state *PageData) bool {
+    draw := true
+    rows := len(state.Grid.Grid)
+    if checkWin(state) {
+        draw = false
+    }
+    for rowIndex := 0; rowIndex < rows; rowIndex++ {
+        row := state.Grid.Grid[rowIndex].Row
+        for colIndex := 0; colIndex < len(row); colIndex++ {
+            cellContent := string(row[colIndex].ColumnContent)
+            player1 := strings.Contains(cellContent, "⚔️")
+            player2 := strings.Contains(cellContent, "🛡️")
+            if !player1 && !player2 {
+                draw = false
+            }
+        }
+    }
+    return draw
 }
