@@ -35,6 +35,8 @@ type PageData struct {
     LastMoveRow int
     LastMoveCol int
     LastMovePlayer  int
+    Winner  int
+    Draw    bool
 }
 
 // Data of the game grid.
