@@ -112,6 +112,11 @@ func handlerForm(w http.ResponseWriter, r *http.Request) {
             colIndex, err := strconv.Atoi(colContent)
             if err == nil {
                 stateMu.Lock()
+                if (state.Winner != 0) || (state.Draw) {
+                    stateMu.Unlock()
+                    http.Redirect(w, r, r.URL.Path, http.StatusSeeOther)
+                    return 
+                }
                 player := state.PlayerTurn
                 token := getTokenPlayer(player)
                 row := insertToken(&state.Grid, colIndex, token)
