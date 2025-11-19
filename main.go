@@ -101,6 +101,8 @@ func handlerForm(w http.ResponseWriter, r *http.Request) {
             state.LastMoveRow = -1
             state.LastMoveCol = -1
             state.LastMovePlayer = 0
+            state.Winner = 0
+            state.Draw = false
             stateMu.Unlock()
             http.Redirect(w, r, r.URL.Path, http.StatusSeeOther) // returns a new GET request
             return 

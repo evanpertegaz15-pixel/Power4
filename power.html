@@ -10,7 +10,13 @@
 </head>
 <body>
     <h1 id="welcome">{{.Header}}</h1>
-    <h3 id="turnTitle">It is player {{.PlayerTurn}}'s turn</h3>
+    {{if gt .Winner 0}}
+        <div id="win" role="status" aria-live="polite">You've really put out a fight, but the winner is player {{.Winner}} !</div>
+    {{else if .Draw}}
+        <div id="draw" role="status" aria-live="polite">It's a draw ! Each side returns to their landings.</div>
+    {{else}}
+        <div id="turnTitle">It is player {{.PlayerTurn}}'s turn</div>
+    {{end}}
     <form action="/play" id="play" method="post">
         <input type="hidden" name="playerTurn" value="{{.PlayerTurn}}">
         <table>
