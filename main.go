@@ -2,13 +2,13 @@ package main
 
 import (
 	"net/http"
-	//"ioutil"
 	"html/template"
     "strconv"
     "strings"
     "sync"
 )
 
+// The state of the game
 var (
     stateMu sync.Mutex
     state = &PageData{
@@ -73,6 +73,8 @@ func main() {
 
 /*
 * Generates home page.
+* w : http.ResponseWriter = the page writer
+* r : *http.Request = the page requester
 */
 func handlerHome(w http.ResponseWriter, r *http.Request) {
     tmpl := template.Must(template.ParseFiles("power.html")) // template init from power.html
@@ -84,6 +86,8 @@ func handlerHome(w http.ResponseWriter, r *http.Request) {
 
 /*
 * Generates form.
+* w : http.ResponseWriter = the page writer
+* r : *http.Request = the page requester
 */
 func handlerForm(w http.ResponseWriter, r *http.Request) {
     tmpl := template.Must(template.ParseFiles("power.html"))
@@ -146,6 +150,7 @@ func handlerForm(w http.ResponseWriter, r *http.Request) {
 
 /*
 * Creates an empty grid.
+* return = GridData, a new grid
 */
 func makeGrid() GridData {
     empty := template.HTML("")
@@ -164,6 +169,8 @@ func makeGrid() GridData {
 
 /*
 * Returns the token of a player.
+* player : int = the player number
+* return = a HTML template, the token of the player
 */
 func getTokenPlayer(player int) template.HTML {
     if player == 1 {
@@ -174,6 +181,10 @@ func getTokenPlayer(player int) template.HTML {
 
 /*
 * Inserts a token at given coordinates.
+* grid : *GridData = the current state of the grid
+* colIndex : int = the column index where to insert the token
+* token : template.HTML = the token to insert
+* return = an integer, the row number where the token is inserted, else -1 if the column is full
 */
 func insertToken(grid *GridData, colIndex int, token template.HTML) int {
     rows := len(grid.Grid)
@@ -192,6 +203,8 @@ func insertToken(grid *GridData, colIndex int, token template.HTML) int {
 
 /*
 * Checks wheter a cell of a column is empty or not.
+* cell : GridColumn = a column grid
+* return = a boolean, true if the cell is empty, else false
 */
 func isEmpty(cell GridColumn) bool {
     content := strings.TrimSpace(string(cell.ColumnContent)) // removes spaces
@@ -200,6 +213,7 @@ func isEmpty(cell GridColumn) bool {
 
 /*
 * Checks whose player should play.
+* state : *PageData = the current state of the page
 */
 func checkPlayerTurn(state *PageData) {
     if state.PlayerTurn == 1 {
@@ -211,6 +225,8 @@ func checkPlayerTurn(state *PageData) {
 
 /*
 * Checks if there is a winner.
+* state : *PageData = the current state of the page
+* return = a boolean, true if there is a winner, else false
 */
 func checkWin(state *PageData) bool {
     win := false
@@ -284,6 +300,8 @@ func checkWin(state *PageData) bool {
 
 /*
 * Checks if there is a draw.
+* state : *PageData = the current state of the page
+* return = a boolean, true if there is a draw, else false
 */
 func checkDraw(state *PageData) bool {
     draw := true
